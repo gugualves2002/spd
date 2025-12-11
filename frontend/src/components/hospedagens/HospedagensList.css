@@ -1,0 +1,72 @@
+.hospedagens-list {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.hospedagens-list h2 {
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+
+.empty-message {
+  color: #666;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hospedagens-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.hospedagem-card {
+  padding: 1.5rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: #f9f9f9;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hospedagem-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.hospedagem-card h3 {
+  color: #333;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.hospedagem-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background: #667eea;
+  color: white;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.hospedagem-endereco,
+.hospedagem-telefone,
+.hospedagem-preco {
+  color: #555;
+  font-size: 0.9rem;
+}
+
+.hospedagem-card .btn {
+  margin-top: 1rem;
+  align-self: flex-start;
+}
+

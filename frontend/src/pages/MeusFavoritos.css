@@ -1,0 +1,47 @@
+.meus-favoritos {
+  padding: 2rem 0;
+}
+
+.favoritos-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.favoritos-header h1 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.favoritos-header p {
+  font-size: 1.1rem;
+  color: #666;
+}
+
+.favoritos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #666;
+}
+
+.empty-state p {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .favoritos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .favoritos-header h1 {
+    font-size: 2rem;
+  }
+}
+

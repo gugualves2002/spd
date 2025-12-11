@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Turismo - Pontos Turísticos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌍 Sistema de Turismo</h1>
+            <div class="auth-section">
+                <div id="login-section">
+                    <input type="text" id="login-username" placeholder="Login ou Email">
+                    <input type="password" id="login-password" placeholder="Senha">
+                    <button onclick="login()">Entrar</button>
+                    <button onclick="showRegister()">Registrar</button>
+                </div>
+                <div id="user-section" style="display: none;">
+                    <span id="user-name"></span>
+                    <button onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <div id="register-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeRegister()">&times;</span>
+                <h2>Registrar Novo Usuário</h2>
+                <input type="text" id="reg-login" placeholder="Login">
+                <input type="email" id="reg-email" placeholder="Email">
+                <input type="password" id="reg-password" placeholder="Senha">
+                <button onclick="register()">Registrar</button>
+            </div>
+        </div>
+
+        <div class="filters">
+            <input type="text" id="filter-cidade" placeholder="Filtrar por cidade">
+            <input type="number" id="filter-nota" placeholder="Nota mínima" min="1" max="5" step="0.1">
+            <button onclick="loadPontos()">Buscar</button>
+            <button onclick="exportData('JSON')">Exportar JSON</button>
+            <button onclick="exportData('CSV')">Exportar CSV</button>
+            <button onclick="exportData('XML')">Exportar XML</button>
+        </div>
+
+        <div class="actions">
+            <button onclick="showAddPonto()" id="btn-add-ponto" style="display: none;">+ Adicionar Ponto Turístico</button>
+        </div>
+
+        <div id="add-ponto-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close" onclick="closeAddPonto()">&times;</span>
+                <h2>Adicionar Ponto Turístico</h2>
+                <input type="text" id="ponto-nome" placeholder="Nome *" required>
+                <textarea id="ponto-descricao" placeholder="Descrição *" required></textarea>
+                <input type="text" id="ponto-cidade" placeholder="Cidade *" required>
+                <input type="text" id="ponto-estado" placeholder="Estado">
+                <input type="text" id="ponto-pais" placeholder="País">
+                <input type="text" id="ponto-endereco" placeholder="Endereço">
+                <input type="number" id="ponto-latitude" placeholder="Latitude" step="any">
+                <input type="number" id="ponto-longitude" placeholder="Longitude" step="any">
+                <button onclick="addPonto()">Salvar</button>
+            </div>
+        </div>
+
+        <div id="pontos-list" class="pontos-grid"></div>
+
+        <div id="ponto-detail-modal" class="modal" style="display: none;">
+            <div class="modal-content large">
+                <span class="close" onclick="closePontoDetail()">&times;</span>
+                <div id="ponto-detail-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

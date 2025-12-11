@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Limpando Armazenamento...</title>
+</head>
+<body>
+    <h1>Limpando dados do localStorage...</h1>
+    <script>
+        // Limpar todo o localStorage
+        localStorage.clear();
+        sessionStorage.clear();
+        
+        // Redirecionar para a página principal após 2 segundos
+        setTimeout(() => {
+            window.location.href = '/';
+        }, 2000);
+        
+        document.write('<p>Armazenamento local limpo. Redirecionando...</p>');
+    </script>
+</body>
+</html>
